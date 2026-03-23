@@ -1,0 +1,22 @@
+curl -s -X POST http://localhost:9999/ \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "method": "message/send",
+    "params": {
+      "message": {
+        "messageId": "test-001",
+        "role": "user",
+        "parts": [
+          {"text": "Onboard Jane Smith as Data Analyst"}
+        ]
+      }
+    },
+    "id": 1
+  }' | jq .
+
+
+
+
+
+curl http://localhost:9999/.well-known/agent-card.json | jq .
